@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>1 Hour Futuristic Timer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .container {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: transparent;
+    }
+
+    #timer {
+      font-family: "Orbitron", sans-serif;
+      font-size: 6em;
+      font-weight: bold;
+      color: #39ff14;
+      text-shadow: 
+        0 0 8px #39ff14,
+        0 0 20px #a020f0,
+        0 0 40px #ffd700,
+        0 0 60px #39ff14;
+      letter-spacing: 0.1em;
+    }
+
+    #conquered-btn {
+      display: none;
+      margin-top: 40px;
+      padding: 15px 30px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(135deg, #39ff14, #a020f0, #ffd700);
+      border: none;
+      border-radius: 12px;
+      text-shadow: 0 0 10px #000;
+      box-shadow: 0 0 25px rgba(160,32,240,0.8), 0 0 50px rgba(57,255,20,0.8);
+      cursor: pointer;
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 25px rgba(160,32,240,0.8), 0 0 50px rgba(57,255,20,0.8); }
+      100% { transform: scale(1.1); box-shadow: 0 0 35px rgba(255,215,0,0.9), 0 0 70px rgba(57,255,20,1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="timer">01:00:00</div>
+    <button id="conquered-btn">Cosmic Chaos Conquered</button>
+  </div>
+
+  <audio id="alarm-sound">
+    <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+  </audio>
+
+  <script>
+    let duration = 60 * 60; // 1 hour
+    const timerEl = document.getElementById("timer");
+    const alarm = document.getElementById("alarm-sound");
+    const conqueredBtn = document.getElementById("conquered-btn");
+
+    function updateTimer() {
+      const hours = String(Math.floor(duration / 3600)).padStart(2, '0');
+      const minutes = String(Math.floor((duration % 3600) / 60)).padStart(2, '0');
+      const seconds = String(duration % 60).padStart(2, '0');
+      timerEl.textContent = `${hours}:${minutes}:${seconds}`;
+
+      if (duration <= 0) {
+        clearInterval(interval);
+        alarm.play();
+        conqueredBtn.style.display = "inline-block";
+      }
+      duration--;
+    }
+
+    updateTimer();
+    const interval = setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
